@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Guess Who</title>
+
+<h1>Guess Who? Star Rail</h1>
+<button onclick="resetBoard()">Reset Board</button>
+<button onclick="pickRandom()">Aha Moment</button>
+<img src="aha.png" alt="Decoration" class="side-image">
+
+  <style>
+    h1 {
+      text-align: center;
+      font-size: 48px;
+      margin: 20px 0 10px;
+      color: lightblue;
+
+     text-shadow: 
+      2px 2px 0 #fff,
+      4px 4px 0 rgba(0,0,0,0.15);
+    }
+    body {
+      font-family: Arial, sans-serif;
+      background-image: url("planarcadia.jpg");
+      background-size: cover;
+      background-repeat: no-repeat;
+    }
+    .side-image {
+      position: fixed;    /* keeps it in place even if you scroll */
+      top: 90%;           /* vertical center */
+      right: 5px;        /* 20px from the right edge */
+      transform: translateY(-50%); /* perfect vertical centering */
+      width: 300px;       /* adjust size as needed */
+      z-index: 10;        /* makes sure it’s above background */
+    }
+    .board {
+      display: grid;
+      grid-template-columns: repeat(10, 150px);
+      gap: 10px;
+
+      margin: 0 auto;       /* centers the grid horizontally */
+      padding: 20px;        /* optional: some space around the grid */
+    }
+
+    .card {
+      width: 150px;
+      cursor: pointer;
+
+      border: 3px solid pink;
+      border-radius: 16px;
+    }
+
+    .off {
+      opacity: 0.2;
+    }
+    .card:hover {
+      border-color: blue;   /* turns border blue when mouse is over the card */
+    }
+
+    button {
+      margin-bottom: 15px;
+      padding: 8px 14px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+  </style>
+</head>
+
+<body>
+
+  <div class="board">
+    <img src="caelus.jpg" class="card" onclick="toggle(this)">
+    <img src="theherta.jpg" class="card" onclick="toggle(this)">
+    <img src="aglaea.jpg" class="card" onclick="toggle(this)">
+    <img src="aventurine.jpg" class="card" onclick="toggle(this)">
+    <img src="acheron.jpg" class="card" onclick="toggle(this)">
+    <img src="cipher.jpg" class="card" onclick="toggle(this)">
+    <img src="danhengil.jpg" class="card" onclick="toggle(this)">
+    <img src="yaoguang.jpg" class="card" onclick="toggle(this)">
+    <img src="jingyuan.jpg" class="card" onclick="toggle(this)">
+    <img src="lygus.jpg" class="card" onclick="toggle(this)">
+
+    <img src="qingque.jpg" class="card" onclick="toggle(this)">
+    <img src="topaz.jpg" class="card" onclick="toggle(this)">
+    <img src="robin.jpg" class="card" onclick="toggle(this)">
+    <img src="jade.jpg" class="card" onclick="toggle(this)">
+    <img src="stelle.jpg" class="card" onclick="toggle(this)">
+    <img src="himeko.jpg" class="card" onclick="toggle(this)">
+    <img src="mydei.jpg" class="card" onclick="toggle(this)">
+    <img src="sunday.jpg" class="card" onclick="toggle(this)">
+    <img src="hyacine.jpg" class="card" onclick="toggle(this)">
+    <img src="cerydra.jpg" class="card" onclick="toggle(this)">
+
+    <img src="ruanmei.jpg" class="card" onclick="toggle(this)">
+    <img src="phainon.jpg" class="card" onclick="toggle(this)">
+    <img src="drratio.jpg" class="card" onclick="toggle(this)">
+    <img src="kafka.jpg" class="card" onclick="toggle(this)">
+    <img src="sparxie.jpg" class="card" onclick="toggle(this)">
+    <img src="silverwolf.jpg" class="card" onclick="toggle(this)">
+    <img src="hysilens.jpg" class="card" onclick="toggle(this)">
+    <img src="jingliu.jpg" class="card" onclick="toggle(this)">
+    <img src="anaxa.jpg" class="card" onclick="toggle(this)">
+    <img src="sparkle.jpg" class="card" onclick="toggle(this)">
+
+    <img src="march7th.jpg" class="card" onclick="toggle(this)">
+    <img src="danheng.jpg" class="card" onclick="toggle(this)">
+    <img src="cyrene.jpg" class="card" onclick="toggle(this)">
+    <img src="tribbie.jpg" class="card" onclick="toggle(this)">
+    <img src="welt.jpg" class="card" onclick="toggle(this)">
+    <img src="blade.jpg" class="card" onclick="toggle(this)">
+    <img src="evernight.jpg" class="card" onclick="toggle(this)">
+    <img src="firefly.jpg" class="card" onclick="toggle(this)">
+    <img src="blackswan.jpg" class="card" onclick="toggle(this)">
+    <img src="castorice.jpg" class="card" onclick="toggle(this)">
+
+  </div>
+
+  <script>
+    function toggle(image) {
+      image.classList.toggle("off");
+    }
+
+    function resetBoard() {
+      const cards = document.querySelectorAll(".card");
+      cards.forEach(function(card) {
+        card.classList.remove("off");
+      });
+    }
+    function pickRandom() {
+      const cards = document.querySelectorAll(".card");
+
+    // First remove all "off" classes (clean reset)
+      cards.forEach(function(card) {
+        card.classList.remove("off");
+      });
+
+    // Pick a random number based on how many cards exist
+      const randomIndex = Math.floor(Math.random() * cards.length);
+
+    // Loop through all cards again
+      cards.forEach(function(card, index) {
+        if (index !== randomIndex) {
+          card.classList.add("off"); // Dim every card except the chosen one
+        }
+      });
+    }
+
+
+  </script>
+
+</body>
+</html>
